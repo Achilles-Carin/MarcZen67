@@ -10,7 +10,12 @@ public class RoundedComboBoxContainer : Panel
     public int BorderRadius { get; set; } = 10;
     public Color BorderColor { get; set; } = Color.Black;
     public Color BackColorCustom { get; set; } = Color.White;
+
     public ComboBox.ObjectCollection Items => comboBox.Items;
+
+    // FIXED — comboBox1 DOES NOT EXIST
+    public ComboBox InnerComboBox => comboBox;
+
     public string SelectedTextValue
     {
         get => comboBox.Text;

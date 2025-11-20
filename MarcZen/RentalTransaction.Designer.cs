@@ -31,6 +31,12 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(RentalTransaction));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.timerDate = new System.Windows.Forms.Timer(this.components);
+            this.lblNameAdmin = new System.Windows.Forms.Label();
+            this.lblDate = new System.Windows.Forms.Label();
+            this.dataRentalTransactionBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.label5 = new System.Windows.Forms.Label();
             this.roundedButton9 = new RoundedButton();
             this.roundedButton8 = new RoundedButton();
             this.roundedButton7 = new RoundedButton();
@@ -39,34 +45,28 @@
             this.roundedButton4 = new RoundedButton();
             this.btnInventory = new RoundedButton();
             this.btnDashboard = new RoundedButton();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.timerDate = new System.Windows.Forms.Timer(this.components);
-            this.lblNameAdmin = new System.Windows.Forms.Label();
-            this.lblDate = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.btnNewRental = new RoundedButton();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
             this.roundedPanel2 = new RoundedPanel();
             this.label4 = new System.Windows.Forms.Label();
             this.roundedPanel1 = new RoundedPanel();
             this.btnExport = new RoundedButton();
             this.tbSearch = new RoundedTextBoxContainer();
             this.label6 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
             this.cbFilter = new RoundedComboBoxContainer();
-            this.dataRentalTransactionBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.label2 = new System.Windows.Forms.Label();
+            this.dgv = new System.Windows.Forms.DataGridView();
             this.transactionIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.customerDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.vehicleDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.startDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.endDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.statusDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnNewRental = new RoundedButton();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataRentalTransactionBindingSource)).BeginInit();
             this.roundedPanel2.SuspendLayout();
             this.roundedPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataRentalTransactionBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -85,179 +85,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(308, 1043);
             this.panel1.TabIndex = 12;
-            // 
-            // roundedButton9
-            // 
-            this.roundedButton9.BackColor = System.Drawing.Color.Black;
-            this.roundedButton9.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.roundedButton9.CornerRadius = 20;
-            this.roundedButton9.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.roundedButton9.FlatAppearance.BorderColor = System.Drawing.Color.Red;
-            this.roundedButton9.FlatAppearance.BorderSize = 5;
-            this.roundedButton9.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.roundedButton9.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.roundedButton9.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.roundedButton9.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.roundedButton9.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.roundedButton9.ForeColor = System.Drawing.Color.White;
-            this.roundedButton9.Location = new System.Drawing.Point(-1, 976);
-            this.roundedButton9.Name = "roundedButton9";
-            this.roundedButton9.Size = new System.Drawing.Size(308, 46);
-            this.roundedButton9.TabIndex = 7;
-            this.roundedButton9.Text = "Logout";
-            this.roundedButton9.UseVisualStyleBackColor = false;
-            this.roundedButton9.Click += new System.EventHandler(this.btnLogout_Click);
-            // 
-            // roundedButton8
-            // 
-            this.roundedButton8.BackColor = System.Drawing.Color.Black;
-            this.roundedButton8.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.roundedButton8.CornerRadius = 20;
-            this.roundedButton8.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.roundedButton8.FlatAppearance.BorderColor = System.Drawing.Color.Red;
-            this.roundedButton8.FlatAppearance.BorderSize = 5;
-            this.roundedButton8.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.roundedButton8.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.roundedButton8.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.roundedButton8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.roundedButton8.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.roundedButton8.ForeColor = System.Drawing.Color.White;
-            this.roundedButton8.Location = new System.Drawing.Point(-1, 733);
-            this.roundedButton8.Name = "roundedButton8";
-            this.roundedButton8.Size = new System.Drawing.Size(308, 46);
-            this.roundedButton8.TabIndex = 6;
-            this.roundedButton8.Text = "Payments";
-            this.roundedButton8.UseVisualStyleBackColor = false;
-            this.roundedButton8.Click += new System.EventHandler(this.btnPayments_Click);
-            // 
-            // roundedButton7
-            // 
-            this.roundedButton7.BackColor = System.Drawing.Color.Black;
-            this.roundedButton7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.roundedButton7.CornerRadius = 20;
-            this.roundedButton7.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.roundedButton7.FlatAppearance.BorderColor = System.Drawing.Color.Red;
-            this.roundedButton7.FlatAppearance.BorderSize = 5;
-            this.roundedButton7.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.roundedButton7.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.roundedButton7.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.roundedButton7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.roundedButton7.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.roundedButton7.ForeColor = System.Drawing.Color.White;
-            this.roundedButton7.Location = new System.Drawing.Point(-1, 655);
-            this.roundedButton7.Name = "roundedButton7";
-            this.roundedButton7.Size = new System.Drawing.Size(308, 46);
-            this.roundedButton7.TabIndex = 5;
-            this.roundedButton7.Text = "Reports";
-            this.roundedButton7.UseVisualStyleBackColor = false;
-            this.roundedButton7.Click += new System.EventHandler(this.btnReports_Click);
-            // 
-            // roundedButton6
-            // 
-            this.roundedButton6.BackColor = System.Drawing.Color.Black;
-            this.roundedButton6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.roundedButton6.CornerRadius = 20;
-            this.roundedButton6.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.roundedButton6.FlatAppearance.BorderColor = System.Drawing.Color.Red;
-            this.roundedButton6.FlatAppearance.BorderSize = 5;
-            this.roundedButton6.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.roundedButton6.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.roundedButton6.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.roundedButton6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.roundedButton6.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.roundedButton6.ForeColor = System.Drawing.Color.White;
-            this.roundedButton6.Location = new System.Drawing.Point(-1, 577);
-            this.roundedButton6.Name = "roundedButton6";
-            this.roundedButton6.Size = new System.Drawing.Size(308, 46);
-            this.roundedButton6.TabIndex = 4;
-            this.roundedButton6.Text = "Customers";
-            this.roundedButton6.UseVisualStyleBackColor = false;
-            this.roundedButton6.Click += new System.EventHandler(this.btnCustomers_Click);
-            // 
-            // roundedButton5
-            // 
-            this.roundedButton5.BackColor = System.Drawing.Color.Gray;
-            this.roundedButton5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.roundedButton5.CornerRadius = 20;
-            this.roundedButton5.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.roundedButton5.Enabled = false;
-            this.roundedButton5.FlatAppearance.BorderColor = System.Drawing.Color.Red;
-            this.roundedButton5.FlatAppearance.BorderSize = 2;
-            this.roundedButton5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.roundedButton5.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.roundedButton5.ForeColor = System.Drawing.Color.White;
-            this.roundedButton5.Location = new System.Drawing.Point(-1, 421);
-            this.roundedButton5.Name = "roundedButton5";
-            this.roundedButton5.Size = new System.Drawing.Size(308, 46);
-            this.roundedButton5.TabIndex = 3;
-            this.roundedButton5.Text = "Rental Transaction";
-            this.roundedButton5.UseVisualStyleBackColor = false;
-            // 
-            // roundedButton4
-            // 
-            this.roundedButton4.BackColor = System.Drawing.Color.Black;
-            this.roundedButton4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.roundedButton4.CornerRadius = 20;
-            this.roundedButton4.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.roundedButton4.FlatAppearance.BorderColor = System.Drawing.Color.Red;
-            this.roundedButton4.FlatAppearance.BorderSize = 5;
-            this.roundedButton4.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.roundedButton4.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.roundedButton4.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.roundedButton4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.roundedButton4.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.roundedButton4.ForeColor = System.Drawing.Color.White;
-            this.roundedButton4.Location = new System.Drawing.Point(-1, 499);
-            this.roundedButton4.Name = "roundedButton4";
-            this.roundedButton4.Size = new System.Drawing.Size(308, 46);
-            this.roundedButton4.TabIndex = 3;
-            this.roundedButton4.Text = "Maintenance";
-            this.roundedButton4.UseVisualStyleBackColor = false;
-            this.roundedButton4.Click += new System.EventHandler(this.btnMaintenance_Click);
-            // 
-            // btnInventory
-            // 
-            this.btnInventory.BackColor = System.Drawing.Color.Black;
-            this.btnInventory.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.btnInventory.CornerRadius = 20;
-            this.btnInventory.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnInventory.FlatAppearance.BorderColor = System.Drawing.Color.Red;
-            this.btnInventory.FlatAppearance.BorderSize = 5;
-            this.btnInventory.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.btnInventory.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.btnInventory.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.btnInventory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnInventory.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnInventory.ForeColor = System.Drawing.Color.White;
-            this.btnInventory.Location = new System.Drawing.Point(-1, 343);
-            this.btnInventory.Name = "btnInventory";
-            this.btnInventory.Size = new System.Drawing.Size(308, 46);
-            this.btnInventory.TabIndex = 2;
-            this.btnInventory.Text = "Inventory";
-            this.btnInventory.UseVisualStyleBackColor = false;
-            this.btnInventory.Click += new System.EventHandler(this.btnInventory_Click);
-            // 
-            // btnDashboard
-            // 
-            this.btnDashboard.BackColor = System.Drawing.Color.Black;
-            this.btnDashboard.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.btnDashboard.CornerRadius = 20;
-            this.btnDashboard.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnDashboard.FlatAppearance.BorderColor = System.Drawing.Color.Red;
-            this.btnDashboard.FlatAppearance.BorderSize = 5;
-            this.btnDashboard.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.btnDashboard.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.btnDashboard.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.btnDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDashboard.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDashboard.ForeColor = System.Drawing.Color.White;
-            this.btnDashboard.Location = new System.Drawing.Point(-1, 265);
-            this.btnDashboard.Name = "btnDashboard";
-            this.btnDashboard.Size = new System.Drawing.Size(308, 46);
-            this.btnDashboard.TabIndex = 1;
-            this.btnDashboard.Text = "Dashboard";
-            this.btnDashboard.UseVisualStyleBackColor = false;
-            this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
             // 
             // panel2
             // 
@@ -299,48 +126,10 @@
             this.lblDate.TabIndex = 14;
             this.lblDate.Text = "...";
             // 
-            // label2
+            // dataRentalTransactionBindingSource
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(32, 94);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(75, 24);
-            this.label2.TabIndex = 5;
-            this.label2.Text = "Search:";
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.AutoGenerateColumns = false;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.transactionIDDataGridViewTextBoxColumn,
-            this.customerDataGridViewTextBoxColumn,
-            this.vehicleDataGridViewTextBoxColumn,
-            this.startDateDataGridViewTextBoxColumn,
-            this.endDateDataGridViewTextBoxColumn,
-            this.statusDataGridViewTextBoxColumn});
-            this.dataGridView1.DataSource = this.dataRentalTransactionBindingSource;
-            this.dataGridView1.Location = new System.Drawing.Point(35, 141);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(1451, 336);
-            this.dataGridView1.TabIndex = 1;
-            // 
-            // btnNewRental
-            // 
-            this.btnNewRental.BackColor = System.Drawing.Color.DarkSeaGreen;
-            this.btnNewRental.CornerRadius = 20;
-            this.btnNewRental.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnNewRental.FlatAppearance.BorderSize = 0;
-            this.btnNewRental.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNewRental.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNewRental.ForeColor = System.Drawing.Color.White;
-            this.btnNewRental.Location = new System.Drawing.Point(1293, 88);
-            this.btnNewRental.Name = "btnNewRental";
-            this.btnNewRental.Size = new System.Drawing.Size(193, 35);
-            this.btnNewRental.TabIndex = 0;
-            this.btnNewRental.Text = "New Rental";
-            this.btnNewRental.UseVisualStyleBackColor = false;
+            this.dataRentalTransactionBindingSource.DataMember = "DataRentalTransaction";
+            this.dataRentalTransactionBindingSource.DataSource = typeof(MarcZen.DataRentalTransaction);
             // 
             // label5
             // 
@@ -352,20 +141,191 @@
             this.label5.TabIndex = 13;
             this.label5.Text = "Rental Transaction";
             // 
-            // label1
+            // roundedButton9
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(30, 24);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(211, 25);
-            this.label1.TabIndex = 7;
-            this.label1.Text = "Rental Transaction";
+            this.roundedButton9.BackColor = System.Drawing.Color.Black;
+            this.roundedButton9.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.roundedButton9.CornerRadius = 20;
+            this.roundedButton9.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.roundedButton9.FlatAppearance.BorderColor = System.Drawing.Color.Red;
+            this.roundedButton9.FlatAppearance.BorderSize = 5;
+            this.roundedButton9.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
+            this.roundedButton9.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
+            this.roundedButton9.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.roundedButton9.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.roundedButton9.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.roundedButton9.ForeColor = System.Drawing.Color.White;
+            this.roundedButton9.Location = new System.Drawing.Point(-1, 976);
+            this.roundedButton9.Name = "roundedButton9";
+            this.roundedButton9.Size = new System.Drawing.Size(308, 46);
+            this.roundedButton9.Style = RoundedButton.ButtonStyles.ButtonX;
+            this.roundedButton9.TabIndex = 7;
+            this.roundedButton9.Text = "Logout";
+            this.roundedButton9.UseVisualStyleBackColor = false;
+            this.roundedButton9.Click += new System.EventHandler(this.btnLogout_Click);
+            // 
+            // roundedButton8
+            // 
+            this.roundedButton8.BackColor = System.Drawing.Color.Black;
+            this.roundedButton8.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.roundedButton8.CornerRadius = 20;
+            this.roundedButton8.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.roundedButton8.FlatAppearance.BorderColor = System.Drawing.Color.Red;
+            this.roundedButton8.FlatAppearance.BorderSize = 5;
+            this.roundedButton8.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
+            this.roundedButton8.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
+            this.roundedButton8.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.roundedButton8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.roundedButton8.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.roundedButton8.ForeColor = System.Drawing.Color.White;
+            this.roundedButton8.Location = new System.Drawing.Point(-1, 733);
+            this.roundedButton8.Name = "roundedButton8";
+            this.roundedButton8.Size = new System.Drawing.Size(308, 46);
+            this.roundedButton8.Style = RoundedButton.ButtonStyles.ButtonX;
+            this.roundedButton8.TabIndex = 6;
+            this.roundedButton8.Text = "Payments";
+            this.roundedButton8.UseVisualStyleBackColor = false;
+            this.roundedButton8.Click += new System.EventHandler(this.btnPayments_Click);
+            // 
+            // roundedButton7
+            // 
+            this.roundedButton7.BackColor = System.Drawing.Color.Black;
+            this.roundedButton7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.roundedButton7.CornerRadius = 20;
+            this.roundedButton7.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.roundedButton7.FlatAppearance.BorderColor = System.Drawing.Color.Red;
+            this.roundedButton7.FlatAppearance.BorderSize = 5;
+            this.roundedButton7.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
+            this.roundedButton7.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
+            this.roundedButton7.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.roundedButton7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.roundedButton7.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.roundedButton7.ForeColor = System.Drawing.Color.White;
+            this.roundedButton7.Location = new System.Drawing.Point(-1, 655);
+            this.roundedButton7.Name = "roundedButton7";
+            this.roundedButton7.Size = new System.Drawing.Size(308, 46);
+            this.roundedButton7.Style = RoundedButton.ButtonStyles.ButtonX;
+            this.roundedButton7.TabIndex = 5;
+            this.roundedButton7.Text = "Reports";
+            this.roundedButton7.UseVisualStyleBackColor = false;
+            this.roundedButton7.Click += new System.EventHandler(this.btnReports_Click);
+            // 
+            // roundedButton6
+            // 
+            this.roundedButton6.BackColor = System.Drawing.Color.Black;
+            this.roundedButton6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.roundedButton6.CornerRadius = 20;
+            this.roundedButton6.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.roundedButton6.FlatAppearance.BorderColor = System.Drawing.Color.Red;
+            this.roundedButton6.FlatAppearance.BorderSize = 5;
+            this.roundedButton6.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
+            this.roundedButton6.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
+            this.roundedButton6.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.roundedButton6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.roundedButton6.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.roundedButton6.ForeColor = System.Drawing.Color.White;
+            this.roundedButton6.Location = new System.Drawing.Point(-1, 577);
+            this.roundedButton6.Name = "roundedButton6";
+            this.roundedButton6.Size = new System.Drawing.Size(308, 46);
+            this.roundedButton6.Style = RoundedButton.ButtonStyles.ButtonX;
+            this.roundedButton6.TabIndex = 4;
+            this.roundedButton6.Text = "Customers";
+            this.roundedButton6.UseVisualStyleBackColor = false;
+            this.roundedButton6.Click += new System.EventHandler(this.btnCustomers_Click);
+            // 
+            // roundedButton5
+            // 
+            this.roundedButton5.BackColor = System.Drawing.Color.Black;
+            this.roundedButton5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.roundedButton5.CornerRadius = 20;
+            this.roundedButton5.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.roundedButton5.Enabled = false;
+            this.roundedButton5.FlatAppearance.BorderColor = System.Drawing.Color.Red;
+            this.roundedButton5.FlatAppearance.BorderSize = 2;
+            this.roundedButton5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.roundedButton5.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.roundedButton5.ForeColor = System.Drawing.Color.White;
+            this.roundedButton5.Location = new System.Drawing.Point(-1, 421);
+            this.roundedButton5.Name = "roundedButton5";
+            this.roundedButton5.Size = new System.Drawing.Size(308, 46);
+            this.roundedButton5.Style = RoundedButton.ButtonStyles.ButtonX;
+            this.roundedButton5.TabIndex = 3;
+            this.roundedButton5.Text = "Rental Transaction";
+            this.roundedButton5.UseVisualStyleBackColor = false;
+            // 
+            // roundedButton4
+            // 
+            this.roundedButton4.BackColor = System.Drawing.Color.Black;
+            this.roundedButton4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.roundedButton4.CornerRadius = 20;
+            this.roundedButton4.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.roundedButton4.FlatAppearance.BorderColor = System.Drawing.Color.Red;
+            this.roundedButton4.FlatAppearance.BorderSize = 5;
+            this.roundedButton4.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
+            this.roundedButton4.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
+            this.roundedButton4.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.roundedButton4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.roundedButton4.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.roundedButton4.ForeColor = System.Drawing.Color.White;
+            this.roundedButton4.Location = new System.Drawing.Point(-1, 499);
+            this.roundedButton4.Name = "roundedButton4";
+            this.roundedButton4.Size = new System.Drawing.Size(308, 46);
+            this.roundedButton4.Style = RoundedButton.ButtonStyles.ButtonX;
+            this.roundedButton4.TabIndex = 3;
+            this.roundedButton4.Text = "Maintenance";
+            this.roundedButton4.UseVisualStyleBackColor = false;
+            this.roundedButton4.Click += new System.EventHandler(this.btnMaintenance_Click);
+            // 
+            // btnInventory
+            // 
+            this.btnInventory.BackColor = System.Drawing.Color.Black;
+            this.btnInventory.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.btnInventory.CornerRadius = 20;
+            this.btnInventory.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnInventory.FlatAppearance.BorderColor = System.Drawing.Color.Red;
+            this.btnInventory.FlatAppearance.BorderSize = 5;
+            this.btnInventory.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
+            this.btnInventory.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
+            this.btnInventory.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.btnInventory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnInventory.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnInventory.ForeColor = System.Drawing.Color.White;
+            this.btnInventory.Location = new System.Drawing.Point(-1, 343);
+            this.btnInventory.Name = "btnInventory";
+            this.btnInventory.Size = new System.Drawing.Size(308, 46);
+            this.btnInventory.Style = RoundedButton.ButtonStyles.ButtonX;
+            this.btnInventory.TabIndex = 2;
+            this.btnInventory.Text = "Inventory";
+            this.btnInventory.UseVisualStyleBackColor = false;
+            this.btnInventory.Click += new System.EventHandler(this.btnInventory_Click);
+            // 
+            // btnDashboard
+            // 
+            this.btnDashboard.BackColor = System.Drawing.Color.Black;
+            this.btnDashboard.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.btnDashboard.CornerRadius = 20;
+            this.btnDashboard.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDashboard.FlatAppearance.BorderColor = System.Drawing.Color.Red;
+            this.btnDashboard.FlatAppearance.BorderSize = 5;
+            this.btnDashboard.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
+            this.btnDashboard.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
+            this.btnDashboard.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.btnDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDashboard.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDashboard.ForeColor = System.Drawing.Color.White;
+            this.btnDashboard.Location = new System.Drawing.Point(-1, 265);
+            this.btnDashboard.Name = "btnDashboard";
+            this.btnDashboard.Size = new System.Drawing.Size(308, 46);
+            this.btnDashboard.Style = RoundedButton.ButtonStyles.ButtonX;
+            this.btnDashboard.TabIndex = 1;
+            this.btnDashboard.Text = "Dashboard";
+            this.btnDashboard.UseVisualStyleBackColor = false;
+            this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
             // 
             // roundedPanel2
             // 
             this.roundedPanel2.AutoScroll = true;
-            this.roundedPanel2.BackColor = System.Drawing.Color.White;
+            this.roundedPanel2.BackColor = System.Drawing.Color.DarkGray;
             this.roundedPanel2.BorderColor = System.Drawing.Color.Black;
             this.roundedPanel2.BorderThickness = 1;
             this.roundedPanel2.Controls.Add(this.label4);
@@ -387,7 +347,7 @@
             // 
             // roundedPanel1
             // 
-            this.roundedPanel1.BackColor = System.Drawing.Color.White;
+            this.roundedPanel1.BackColor = System.Drawing.Color.DarkGray;
             this.roundedPanel1.BorderColor = System.Drawing.Color.Black;
             this.roundedPanel1.BorderThickness = 1;
             this.roundedPanel1.Controls.Add(this.btnExport);
@@ -396,7 +356,7 @@
             this.roundedPanel1.Controls.Add(this.label1);
             this.roundedPanel1.Controls.Add(this.cbFilter);
             this.roundedPanel1.Controls.Add(this.label2);
-            this.roundedPanel1.Controls.Add(this.dataGridView1);
+            this.roundedPanel1.Controls.Add(this.dgv);
             this.roundedPanel1.Controls.Add(this.btnNewRental);
             this.roundedPanel1.CornerRadius = 15;
             this.roundedPanel1.Location = new System.Drawing.Point(341, 223);
@@ -416,9 +376,11 @@
             this.btnExport.Location = new System.Drawing.Point(1292, 23);
             this.btnExport.Name = "btnExport";
             this.btnExport.Size = new System.Drawing.Size(193, 35);
+            this.btnExport.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnExport.TabIndex = 11;
             this.btnExport.Text = "Export Data";
             this.btnExport.UseVisualStyleBackColor = false;
+            this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
             // 
             // tbSearch
             // 
@@ -443,6 +405,16 @@
             this.label6.TabIndex = 9;
             this.label6.Text = "Filter:";
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(30, 24);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(211, 25);
+            this.label1.TabIndex = 7;
+            this.label1.Text = "Rental Transaction";
+            // 
             // cbFilter
             // 
             this.cbFilter.BackColor = System.Drawing.Color.Transparent;
@@ -456,10 +428,33 @@
             this.cbFilter.Size = new System.Drawing.Size(374, 35);
             this.cbFilter.TabIndex = 8;
             // 
-            // dataRentalTransactionBindingSource
+            // label2
             // 
-            this.dataRentalTransactionBindingSource.DataMember = "DataRentalTransaction";
-            this.dataRentalTransactionBindingSource.DataSource = typeof(MarcZen.DataRentalTransaction);
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(32, 94);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(75, 24);
+            this.label2.TabIndex = 5;
+            this.label2.Text = "Search:";
+            // 
+            // dgv
+            // 
+            this.dgv.AutoGenerateColumns = false;
+            this.dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgv.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.transactionIDDataGridViewTextBoxColumn,
+            this.customerDataGridViewTextBoxColumn,
+            this.vehicleDataGridViewTextBoxColumn,
+            this.startDateDataGridViewTextBoxColumn,
+            this.endDateDataGridViewTextBoxColumn,
+            this.statusDataGridViewTextBoxColumn});
+            this.dgv.DataSource = this.dataRentalTransactionBindingSource;
+            this.dgv.Location = new System.Drawing.Point(35, 141);
+            this.dgv.Name = "dgv";
+            this.dgv.Size = new System.Drawing.Size(1451, 336);
+            this.dgv.TabIndex = 1;
+            this.dgv.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellContentClick);
             // 
             // transactionIDDataGridViewTextBoxColumn
             // 
@@ -503,13 +498,31 @@
             this.statusDataGridViewTextBoxColumn.HeaderText = "Status";
             this.statusDataGridViewTextBoxColumn.Name = "statusDataGridViewTextBoxColumn";
             // 
+            // btnNewRental
+            // 
+            this.btnNewRental.BackColor = System.Drawing.Color.Black;
+            this.btnNewRental.CornerRadius = 20;
+            this.btnNewRental.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnNewRental.FlatAppearance.BorderSize = 0;
+            this.btnNewRental.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNewRental.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnNewRental.ForeColor = System.Drawing.Color.White;
+            this.btnNewRental.Location = new System.Drawing.Point(1293, 88);
+            this.btnNewRental.Name = "btnNewRental";
+            this.btnNewRental.Size = new System.Drawing.Size(193, 35);
+            this.btnNewRental.Style = RoundedButton.ButtonStyles.ButtonX;
+            this.btnNewRental.TabIndex = 0;
+            this.btnNewRental.Text = "New Rental";
+            this.btnNewRental.UseVisualStyleBackColor = false;
+            this.btnNewRental.Click += new System.EventHandler(this.btnNewRental_Click);
+            // 
             // RentalTransaction
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.BackColor = System.Drawing.Color.DarkGray;
-            this.ClientSize = new System.Drawing.Size(1904, 1041);
+            this.BackColor = System.Drawing.Color.DimGray;
+            this.ClientSize = new System.Drawing.Size(2040, 1041);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.lblNameAdmin);
             this.Controls.Add(this.lblDate);
@@ -519,13 +532,14 @@
             this.Name = "RentalTransaction";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MarcZenRentals";
+            this.Load += new System.EventHandler(this.RentalTransaction_Load);
             this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataRentalTransactionBindingSource)).EndInit();
             this.roundedPanel2.ResumeLayout(false);
             this.roundedPanel2.PerformLayout();
             this.roundedPanel1.ResumeLayout(false);
             this.roundedPanel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataRentalTransactionBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -547,7 +561,7 @@
         private System.Windows.Forms.Label lblNameAdmin;
         private System.Windows.Forms.Label lblDate;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        public System.Windows.Forms.DataGridView dgv;
         private RoundedButton btnNewRental;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label1;

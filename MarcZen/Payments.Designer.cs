@@ -33,6 +33,11 @@
             this.timerDate = new System.Windows.Forms.Timer(this.components);
             this.btnAdd = new RoundedButton();
             this.dgv = new System.Windows.Forms.DataGridView();
+            this.paymentIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.customerDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.amountDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.startDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataPaymentsBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.cbFilter = new RoundedComboBoxContainer();
             this.tbSearch = new RoundedTextBoxContainer();
             this.label2 = new System.Windows.Forms.Label();
@@ -55,6 +60,7 @@
             this.btnLogout = new RoundedButton();
             this.panel1 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataPaymentsBindingSource)).BeginInit();
             this.roundedPanel1.SuspendLayout();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -66,28 +72,70 @@
             // 
             // btnAdd
             // 
-            this.btnAdd.BackColor = System.Drawing.Color.DarkSeaGreen;
+            this.btnAdd.BackColor = System.Drawing.Color.Black;
             this.btnAdd.CornerRadius = 20;
             this.btnAdd.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAdd.FlatAppearance.BorderSize = 0;
             this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAdd.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAdd.ForeColor = System.Drawing.Color.Black;
+            this.btnAdd.ForeColor = System.Drawing.Color.White;
             this.btnAdd.Location = new System.Drawing.Point(1293, 88);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(193, 35);
+            this.btnAdd.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnAdd.TabIndex = 0;
             this.btnAdd.Text = "Add Customer";
             this.btnAdd.UseVisualStyleBackColor = false;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // dgv
             // 
             this.dgv.AllowUserToAddRows = false;
+            this.dgv.AutoGenerateColumns = false;
             this.dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgv.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.paymentIDDataGridViewTextBoxColumn,
+            this.customerDataGridViewTextBoxColumn,
+            this.amountDataGridViewTextBoxColumn,
+            this.startDateDataGridViewTextBoxColumn});
+            this.dgv.DataSource = this.dataPaymentsBindingSource;
             this.dgv.Location = new System.Drawing.Point(35, 141);
             this.dgv.Name = "dgv";
             this.dgv.Size = new System.Drawing.Size(1451, 618);
             this.dgv.TabIndex = 1;
+            // 
+            // paymentIDDataGridViewTextBoxColumn
+            // 
+            this.paymentIDDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.paymentIDDataGridViewTextBoxColumn.DataPropertyName = "Payment ID";
+            this.paymentIDDataGridViewTextBoxColumn.HeaderText = "Payment ID";
+            this.paymentIDDataGridViewTextBoxColumn.Name = "paymentIDDataGridViewTextBoxColumn";
+            // 
+            // customerDataGridViewTextBoxColumn
+            // 
+            this.customerDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.customerDataGridViewTextBoxColumn.DataPropertyName = "Customer";
+            this.customerDataGridViewTextBoxColumn.HeaderText = "Customer";
+            this.customerDataGridViewTextBoxColumn.Name = "customerDataGridViewTextBoxColumn";
+            // 
+            // amountDataGridViewTextBoxColumn
+            // 
+            this.amountDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.amountDataGridViewTextBoxColumn.DataPropertyName = "Amount";
+            this.amountDataGridViewTextBoxColumn.HeaderText = "Amount";
+            this.amountDataGridViewTextBoxColumn.Name = "amountDataGridViewTextBoxColumn";
+            // 
+            // startDateDataGridViewTextBoxColumn
+            // 
+            this.startDateDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.startDateDataGridViewTextBoxColumn.DataPropertyName = "Start Date";
+            this.startDateDataGridViewTextBoxColumn.HeaderText = "Start Date";
+            this.startDateDataGridViewTextBoxColumn.Name = "startDateDataGridViewTextBoxColumn";
+            // 
+            // dataPaymentsBindingSource
+            // 
+            this.dataPaymentsBindingSource.DataMember = "DataPayments";
+            this.dataPaymentsBindingSource.DataSource = typeof(MarcZen.DataPayments);
             // 
             // cbFilter
             // 
@@ -147,7 +195,7 @@
             // 
             // btnExport
             // 
-            this.btnExport.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.btnExport.BackColor = System.Drawing.Color.Black;
             this.btnExport.CornerRadius = 20;
             this.btnExport.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnExport.FlatAppearance.BorderSize = 0;
@@ -157,22 +205,24 @@
             this.btnExport.Location = new System.Drawing.Point(1293, 24);
             this.btnExport.Name = "btnExport";
             this.btnExport.Size = new System.Drawing.Size(193, 35);
+            this.btnExport.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnExport.TabIndex = 8;
             this.btnExport.Text = "Export data";
             this.btnExport.UseVisualStyleBackColor = false;
             // 
             // btnRemove
             // 
-            this.btnRemove.BackColor = System.Drawing.Color.LightCoral;
+            this.btnRemove.BackColor = System.Drawing.Color.Black;
             this.btnRemove.CornerRadius = 20;
             this.btnRemove.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRemove.FlatAppearance.BorderSize = 0;
             this.btnRemove.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRemove.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRemove.ForeColor = System.Drawing.Color.Black;
+            this.btnRemove.ForeColor = System.Drawing.Color.White;
             this.btnRemove.Location = new System.Drawing.Point(1065, 88);
             this.btnRemove.Name = "btnRemove";
             this.btnRemove.Size = new System.Drawing.Size(193, 35);
+            this.btnRemove.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnRemove.TabIndex = 9;
             this.btnRemove.Text = "Remove Customer";
             this.btnRemove.UseVisualStyleBackColor = false;
@@ -180,7 +230,7 @@
             // roundedPanel1
             // 
             this.roundedPanel1.AutoScroll = true;
-            this.roundedPanel1.BackColor = System.Drawing.Color.White;
+            this.roundedPanel1.BackColor = System.Drawing.Color.DarkGray;
             this.roundedPanel1.BorderColor = System.Drawing.Color.Black;
             this.roundedPanel1.BorderThickness = 1;
             this.roundedPanel1.Controls.Add(this.btnRemove);
@@ -259,6 +309,7 @@
             this.btnDashboard.Location = new System.Drawing.Point(-1, 265);
             this.btnDashboard.Name = "btnDashboard";
             this.btnDashboard.Size = new System.Drawing.Size(308, 46);
+            this.btnDashboard.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnDashboard.TabIndex = 1;
             this.btnDashboard.Text = "Dashboard";
             this.btnDashboard.UseVisualStyleBackColor = false;
@@ -281,6 +332,7 @@
             this.btnInventory.Location = new System.Drawing.Point(-1, 343);
             this.btnInventory.Name = "btnInventory";
             this.btnInventory.Size = new System.Drawing.Size(308, 46);
+            this.btnInventory.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnInventory.TabIndex = 2;
             this.btnInventory.Text = "Inventory";
             this.btnInventory.UseVisualStyleBackColor = false;
@@ -303,6 +355,7 @@
             this.btnMaintenance.Location = new System.Drawing.Point(-1, 499);
             this.btnMaintenance.Name = "btnMaintenance";
             this.btnMaintenance.Size = new System.Drawing.Size(308, 46);
+            this.btnMaintenance.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnMaintenance.TabIndex = 3;
             this.btnMaintenance.Text = "Maintenance";
             this.btnMaintenance.UseVisualStyleBackColor = false;
@@ -322,6 +375,7 @@
             this.btnRentalTransaction.Location = new System.Drawing.Point(-1, 421);
             this.btnRentalTransaction.Name = "btnRentalTransaction";
             this.btnRentalTransaction.Size = new System.Drawing.Size(308, 46);
+            this.btnRentalTransaction.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnRentalTransaction.TabIndex = 3;
             this.btnRentalTransaction.Text = "Rental Transaction";
             this.btnRentalTransaction.UseVisualStyleBackColor = false;
@@ -344,6 +398,7 @@
             this.btnCustomers.Location = new System.Drawing.Point(-1, 577);
             this.btnCustomers.Name = "btnCustomers";
             this.btnCustomers.Size = new System.Drawing.Size(308, 46);
+            this.btnCustomers.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnCustomers.TabIndex = 4;
             this.btnCustomers.Text = "Customers";
             this.btnCustomers.UseVisualStyleBackColor = false;
@@ -366,6 +421,7 @@
             this.btnReports.Location = new System.Drawing.Point(-1, 655);
             this.btnReports.Name = "btnReports";
             this.btnReports.Size = new System.Drawing.Size(308, 46);
+            this.btnReports.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnReports.TabIndex = 5;
             this.btnReports.Text = "Reports";
             this.btnReports.UseVisualStyleBackColor = false;
@@ -373,7 +429,7 @@
             // 
             // btnPayments
             // 
-            this.btnPayments.BackColor = System.Drawing.Color.Gray;
+            this.btnPayments.BackColor = System.Drawing.Color.Black;
             this.btnPayments.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.btnPayments.CornerRadius = 20;
             this.btnPayments.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -389,6 +445,7 @@
             this.btnPayments.Location = new System.Drawing.Point(-1, 733);
             this.btnPayments.Name = "btnPayments";
             this.btnPayments.Size = new System.Drawing.Size(308, 46);
+            this.btnPayments.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnPayments.TabIndex = 6;
             this.btnPayments.Text = "Payments";
             this.btnPayments.UseVisualStyleBackColor = false;
@@ -410,6 +467,7 @@
             this.btnLogout.Location = new System.Drawing.Point(-1, 976);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new System.Drawing.Size(308, 46);
+            this.btnLogout.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnLogout.TabIndex = 7;
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
@@ -446,7 +504,9 @@
             this.Name = "Payments";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Payments";
+            this.Load += new System.EventHandler(this.Payments_Load_1);
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataPaymentsBindingSource)).EndInit();
             this.roundedPanel1.ResumeLayout(false);
             this.roundedPanel1.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -481,5 +541,10 @@
         private RoundedButton btnPayments;
         private RoundedButton btnLogout;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.BindingSource dataPaymentsBindingSource;
+        private System.Windows.Forms.DataGridViewTextBoxColumn paymentIDDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn customerDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn amountDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn startDateDataGridViewTextBoxColumn;
     }
 }

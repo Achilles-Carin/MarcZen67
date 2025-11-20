@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DataPayments" targetNamespace="http://tempuri.org/DataPayments.xsd" xmlns:mstns="http://tempuri.org/DataPayments.xsd" xmlns="http://tempuri.org/DataPayments.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DataPayments" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="DataPayments" msprop:Generator_DataSetName="DataPayments">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DataPayments" msprop:Generator_RowEvHandlerName="DataPaymentsRowChangeEventHandler" msprop:Generator_RowDeletedName="DataPaymentsRowDeleted" msprop:Generator_RowDeletingName="DataPaymentsRowDeleting" msprop:Generator_RowEvArgName="DataPaymentsRowChangeEvent" msprop:Generator_TablePropName="_DataPayments" msprop:Generator_RowChangedName="DataPaymentsRowChanged" msprop:Generator_RowChangingName="DataPaymentsRowChanging" msprop:Generator_TableClassName="DataPaymentsDataTable" msprop:Generator_RowClassName="DataPaymentsRow" msprop:Generator_TableVarName="tableDataPayments" msprop:Generator_UserTableName="DataPayments">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Payment_x0020_ID" msprop:Generator_ColumnPropNameInRow="Payment_ID" msprop:Generator_ColumnPropNameInTable="Payment_IDColumn" msprop:Generator_ColumnVarNameInTable="columnPayment_ID" msprop:Generator_UserColumnName="Payment ID" type="xs:string" minOccurs="0" />
+              <xs:element name="Customer" msprop:Generator_ColumnPropNameInRow="Customer" msprop:Generator_ColumnPropNameInTable="CustomerColumn" msprop:Generator_ColumnVarNameInTable="columnCustomer" msprop:Generator_UserColumnName="Customer" type="xs:string" minOccurs="0" />
+              <xs:element name="Amount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnPropNameInTable="AmountColumn" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_UserColumnName="Amount" type="xs:short" minOccurs="0" />
+              <xs:element name="Start_x0020_Date" msprop:Generator_ColumnPropNameInRow="Start_Date" msprop:Generator_ColumnPropNameInTable="Start_DateColumn" msprop:Generator_ColumnVarNameInTable="columnStart_Date" msprop:Generator_UserColumnName="Start Date" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

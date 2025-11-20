@@ -106,6 +106,7 @@
             this.btnLogout.Location = new System.Drawing.Point(0, 977);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new System.Drawing.Size(308, 46);
+            this.btnLogout.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnLogout.TabIndex = 7;
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
@@ -128,6 +129,7 @@
             this.btnPayments.Location = new System.Drawing.Point(0, 734);
             this.btnPayments.Name = "btnPayments";
             this.btnPayments.Size = new System.Drawing.Size(308, 46);
+            this.btnPayments.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnPayments.TabIndex = 6;
             this.btnPayments.Text = "Payments";
             this.btnPayments.UseVisualStyleBackColor = false;
@@ -150,6 +152,7 @@
             this.btnReports.Location = new System.Drawing.Point(0, 656);
             this.btnReports.Name = "btnReports";
             this.btnReports.Size = new System.Drawing.Size(308, 46);
+            this.btnReports.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnReports.TabIndex = 5;
             this.btnReports.Text = "Reports";
             this.btnReports.UseVisualStyleBackColor = false;
@@ -172,6 +175,7 @@
             this.btnCustomers.Location = new System.Drawing.Point(0, 578);
             this.btnCustomers.Name = "btnCustomers";
             this.btnCustomers.Size = new System.Drawing.Size(308, 46);
+            this.btnCustomers.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnCustomers.TabIndex = 4;
             this.btnCustomers.Text = "Customers";
             this.btnCustomers.UseVisualStyleBackColor = false;
@@ -191,6 +195,7 @@
             this.btnRentalTransaction.Location = new System.Drawing.Point(0, 422);
             this.btnRentalTransaction.Name = "btnRentalTransaction";
             this.btnRentalTransaction.Size = new System.Drawing.Size(308, 46);
+            this.btnRentalTransaction.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnRentalTransaction.TabIndex = 3;
             this.btnRentalTransaction.Text = "Rental Transaction";
             this.btnRentalTransaction.UseVisualStyleBackColor = false;
@@ -213,6 +218,7 @@
             this.btnMaintenance.Location = new System.Drawing.Point(0, 500);
             this.btnMaintenance.Name = "btnMaintenance";
             this.btnMaintenance.Size = new System.Drawing.Size(308, 46);
+            this.btnMaintenance.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnMaintenance.TabIndex = 3;
             this.btnMaintenance.Text = "Maintenance";
             this.btnMaintenance.UseVisualStyleBackColor = false;
@@ -236,6 +242,7 @@
             this.btnInventory.Location = new System.Drawing.Point(0, 344);
             this.btnInventory.Name = "btnInventory";
             this.btnInventory.Size = new System.Drawing.Size(308, 46);
+            this.btnInventory.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnInventory.TabIndex = 2;
             this.btnInventory.Text = "Inventory";
             this.btnInventory.UseVisualStyleBackColor = false;
@@ -257,6 +264,7 @@
             this.btnDashboard.Location = new System.Drawing.Point(0, 266);
             this.btnDashboard.Name = "btnDashboard";
             this.btnDashboard.Size = new System.Drawing.Size(308, 46);
+            this.btnDashboard.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnDashboard.TabIndex = 1;
             this.btnDashboard.Text = "Dashboard";
             this.btnDashboard.UseVisualStyleBackColor = false;
@@ -314,7 +322,7 @@
             // roundedPanel8
             // 
             this.roundedPanel8.AutoScroll = true;
-            this.roundedPanel8.BackColor = System.Drawing.Color.White;
+            this.roundedPanel8.BackColor = System.Drawing.Color.DarkGray;
             this.roundedPanel8.BorderColor = System.Drawing.Color.Black;
             this.roundedPanel8.BorderThickness = 1;
             this.roundedPanel8.Controls.Add(this.label4);
@@ -346,7 +354,7 @@
             // roundedPanel1
             // 
             this.roundedPanel1.AutoScroll = true;
-            this.roundedPanel1.BackColor = System.Drawing.Color.White;
+            this.roundedPanel1.BackColor = System.Drawing.Color.DarkGray;
             this.roundedPanel1.BorderColor = System.Drawing.Color.Black;
             this.roundedPanel1.BorderThickness = 1;
             this.roundedPanel1.Controls.Add(this.roundedPanel2);
@@ -497,7 +505,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.Gray;
+            this.BackColor = System.Drawing.Color.DimGray;
             this.ClientSize = new System.Drawing.Size(1904, 1041);
             this.Controls.Add(this.roundedPanel8);
             this.Controls.Add(this.roundedPanel1);

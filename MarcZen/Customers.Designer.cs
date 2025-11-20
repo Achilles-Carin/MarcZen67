@@ -46,9 +46,13 @@ namespace MarcZen
             this.btnInventory = new RoundedButton();
             this.btnDashboard = new RoundedButton();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.dataCustomersBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.roundedPanel1 = new RoundedPanel();
             this.dgv = new System.Windows.Forms.DataGridView();
-            this.dataCustomersBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.customerIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.customerDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.emailDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.startDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnRemove = new RoundedButton();
             this.btnExport = new RoundedButton();
             this.label1 = new System.Windows.Forms.Label();
@@ -57,14 +61,10 @@ namespace MarcZen
             this.tbSearch = new RoundedTextBoxContainer();
             this.cbFilter = new RoundedComboBoxContainer();
             this.btnAdd = new RoundedButton();
-            this.customerIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.customerDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.emailDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.startDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataCustomersBindingSource)).BeginInit();
             this.roundedPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataCustomersBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // timerDate
@@ -140,6 +140,7 @@ namespace MarcZen
             this.btnLogout.Location = new System.Drawing.Point(-1, 976);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new System.Drawing.Size(308, 46);
+            this.btnLogout.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnLogout.TabIndex = 7;
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
@@ -162,6 +163,7 @@ namespace MarcZen
             this.btnPayments.Location = new System.Drawing.Point(-1, 733);
             this.btnPayments.Name = "btnPayments";
             this.btnPayments.Size = new System.Drawing.Size(308, 46);
+            this.btnPayments.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnPayments.TabIndex = 6;
             this.btnPayments.Text = "Payments";
             this.btnPayments.UseVisualStyleBackColor = false;
@@ -184,6 +186,7 @@ namespace MarcZen
             this.btnReports.Location = new System.Drawing.Point(-1, 655);
             this.btnReports.Name = "btnReports";
             this.btnReports.Size = new System.Drawing.Size(308, 46);
+            this.btnReports.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnReports.TabIndex = 5;
             this.btnReports.Text = "Reports";
             this.btnReports.UseVisualStyleBackColor = false;
@@ -191,7 +194,7 @@ namespace MarcZen
             // 
             // btnCustomers
             // 
-            this.btnCustomers.BackColor = System.Drawing.Color.Gray;
+            this.btnCustomers.BackColor = System.Drawing.Color.Black;
             this.btnCustomers.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.btnCustomers.CornerRadius = 20;
             this.btnCustomers.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -207,6 +210,7 @@ namespace MarcZen
             this.btnCustomers.Location = new System.Drawing.Point(-1, 577);
             this.btnCustomers.Name = "btnCustomers";
             this.btnCustomers.Size = new System.Drawing.Size(308, 46);
+            this.btnCustomers.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnCustomers.TabIndex = 4;
             this.btnCustomers.Text = "Customers";
             this.btnCustomers.UseVisualStyleBackColor = false;
@@ -225,6 +229,7 @@ namespace MarcZen
             this.btnRentalTransaction.Location = new System.Drawing.Point(-1, 421);
             this.btnRentalTransaction.Name = "btnRentalTransaction";
             this.btnRentalTransaction.Size = new System.Drawing.Size(308, 46);
+            this.btnRentalTransaction.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnRentalTransaction.TabIndex = 3;
             this.btnRentalTransaction.Text = "Rental Transaction";
             this.btnRentalTransaction.UseVisualStyleBackColor = false;
@@ -247,6 +252,7 @@ namespace MarcZen
             this.btnMaintenance.Location = new System.Drawing.Point(-1, 499);
             this.btnMaintenance.Name = "btnMaintenance";
             this.btnMaintenance.Size = new System.Drawing.Size(308, 46);
+            this.btnMaintenance.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnMaintenance.TabIndex = 3;
             this.btnMaintenance.Text = "Maintenance";
             this.btnMaintenance.UseVisualStyleBackColor = false;
@@ -269,6 +275,7 @@ namespace MarcZen
             this.btnInventory.Location = new System.Drawing.Point(-1, 343);
             this.btnInventory.Name = "btnInventory";
             this.btnInventory.Size = new System.Drawing.Size(308, 46);
+            this.btnInventory.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnInventory.TabIndex = 2;
             this.btnInventory.Text = "Inventory";
             this.btnInventory.UseVisualStyleBackColor = false;
@@ -291,6 +298,7 @@ namespace MarcZen
             this.btnDashboard.Location = new System.Drawing.Point(-1, 265);
             this.btnDashboard.Name = "btnDashboard";
             this.btnDashboard.Size = new System.Drawing.Size(308, 46);
+            this.btnDashboard.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnDashboard.TabIndex = 1;
             this.btnDashboard.Text = "Dashboard";
             this.btnDashboard.UseVisualStyleBackColor = false;
@@ -306,10 +314,15 @@ namespace MarcZen
             this.panel2.Size = new System.Drawing.Size(250, 135);
             this.panel2.TabIndex = 0;
             // 
+            // dataCustomersBindingSource
+            // 
+            this.dataCustomersBindingSource.DataMember = "DataCustomers";
+            this.dataCustomersBindingSource.DataSource = typeof(MarcZen.DataCustomers);
+            // 
             // roundedPanel1
             // 
             this.roundedPanel1.AutoScroll = true;
-            this.roundedPanel1.BackColor = System.Drawing.Color.White;
+            this.roundedPanel1.BackColor = System.Drawing.Color.DarkGray;
             this.roundedPanel1.BorderColor = System.Drawing.Color.Black;
             this.roundedPanel1.BorderThickness = 1;
             this.roundedPanel1.Controls.Add(this.dgv);
@@ -342,23 +355,47 @@ namespace MarcZen
             this.dgv.Size = new System.Drawing.Size(1451, 630);
             this.dgv.TabIndex = 10;
             // 
-            // dataCustomersBindingSource
+            // customerIDDataGridViewTextBoxColumn
             // 
-            this.dataCustomersBindingSource.DataMember = "DataCustomers";
-            this.dataCustomersBindingSource.DataSource = typeof(MarcZen.DataCustomers);
+            this.customerIDDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.customerIDDataGridViewTextBoxColumn.DataPropertyName = "Customer ID";
+            this.customerIDDataGridViewTextBoxColumn.HeaderText = "Customer ID";
+            this.customerIDDataGridViewTextBoxColumn.Name = "customerIDDataGridViewTextBoxColumn";
+            // 
+            // customerDataGridViewTextBoxColumn
+            // 
+            this.customerDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.customerDataGridViewTextBoxColumn.DataPropertyName = "Customer";
+            this.customerDataGridViewTextBoxColumn.HeaderText = "Customer";
+            this.customerDataGridViewTextBoxColumn.Name = "customerDataGridViewTextBoxColumn";
+            // 
+            // emailDataGridViewTextBoxColumn
+            // 
+            this.emailDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.emailDataGridViewTextBoxColumn.DataPropertyName = "Email";
+            this.emailDataGridViewTextBoxColumn.HeaderText = "Email";
+            this.emailDataGridViewTextBoxColumn.Name = "emailDataGridViewTextBoxColumn";
+            // 
+            // startDateDataGridViewTextBoxColumn
+            // 
+            this.startDateDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.startDateDataGridViewTextBoxColumn.DataPropertyName = "Start Date";
+            this.startDateDataGridViewTextBoxColumn.HeaderText = "Start Date";
+            this.startDateDataGridViewTextBoxColumn.Name = "startDateDataGridViewTextBoxColumn";
             // 
             // btnRemove
             // 
-            this.btnRemove.BackColor = System.Drawing.Color.LightCoral;
+            this.btnRemove.BackColor = System.Drawing.Color.Black;
             this.btnRemove.CornerRadius = 20;
             this.btnRemove.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRemove.FlatAppearance.BorderSize = 0;
             this.btnRemove.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRemove.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRemove.ForeColor = System.Drawing.Color.Black;
+            this.btnRemove.ForeColor = System.Drawing.Color.White;
             this.btnRemove.Location = new System.Drawing.Point(1065, 88);
             this.btnRemove.Name = "btnRemove";
             this.btnRemove.Size = new System.Drawing.Size(193, 35);
+            this.btnRemove.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnRemove.TabIndex = 9;
             this.btnRemove.Text = "Remove Customer";
             this.btnRemove.UseVisualStyleBackColor = false;
@@ -366,7 +403,7 @@ namespace MarcZen
             // 
             // btnExport
             // 
-            this.btnExport.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.btnExport.BackColor = System.Drawing.Color.Black;
             this.btnExport.CornerRadius = 20;
             this.btnExport.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnExport.FlatAppearance.BorderSize = 0;
@@ -376,9 +413,11 @@ namespace MarcZen
             this.btnExport.Location = new System.Drawing.Point(1293, 24);
             this.btnExport.Name = "btnExport";
             this.btnExport.Size = new System.Drawing.Size(193, 35);
+            this.btnExport.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnExport.TabIndex = 8;
             this.btnExport.Text = "Export data";
             this.btnExport.UseVisualStyleBackColor = false;
+            this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
             // 
             // label1
             // 
@@ -438,53 +477,27 @@ namespace MarcZen
             // 
             // btnAdd
             // 
-            this.btnAdd.BackColor = System.Drawing.Color.DarkSeaGreen;
+            this.btnAdd.BackColor = System.Drawing.Color.Black;
             this.btnAdd.CornerRadius = 20;
             this.btnAdd.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAdd.FlatAppearance.BorderSize = 0;
             this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAdd.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAdd.ForeColor = System.Drawing.Color.Black;
+            this.btnAdd.ForeColor = System.Drawing.Color.White;
             this.btnAdd.Location = new System.Drawing.Point(1293, 88);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(193, 35);
+            this.btnAdd.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnAdd.TabIndex = 0;
             this.btnAdd.Text = "Add Customer";
             this.btnAdd.UseVisualStyleBackColor = false;
-            // 
-            // customerIDDataGridViewTextBoxColumn
-            // 
-            this.customerIDDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.customerIDDataGridViewTextBoxColumn.DataPropertyName = "Customer ID";
-            this.customerIDDataGridViewTextBoxColumn.HeaderText = "Customer ID";
-            this.customerIDDataGridViewTextBoxColumn.Name = "customerIDDataGridViewTextBoxColumn";
-            // 
-            // customerDataGridViewTextBoxColumn
-            // 
-            this.customerDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.customerDataGridViewTextBoxColumn.DataPropertyName = "Customer";
-            this.customerDataGridViewTextBoxColumn.HeaderText = "Customer";
-            this.customerDataGridViewTextBoxColumn.Name = "customerDataGridViewTextBoxColumn";
-            // 
-            // emailDataGridViewTextBoxColumn
-            // 
-            this.emailDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.emailDataGridViewTextBoxColumn.DataPropertyName = "Email";
-            this.emailDataGridViewTextBoxColumn.HeaderText = "Email";
-            this.emailDataGridViewTextBoxColumn.Name = "emailDataGridViewTextBoxColumn";
-            // 
-            // startDateDataGridViewTextBoxColumn
-            // 
-            this.startDateDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.startDateDataGridViewTextBoxColumn.DataPropertyName = "Start Date";
-            this.startDateDataGridViewTextBoxColumn.HeaderText = "Start Date";
-            this.startDateDataGridViewTextBoxColumn.Name = "startDateDataGridViewTextBoxColumn";
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // Customers
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.Gray;
+            this.BackColor = System.Drawing.Color.DimGray;
             this.ClientSize = new System.Drawing.Size(1904, 1041);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.lblNameAdmin);
@@ -496,10 +509,10 @@ namespace MarcZen
             this.Text = "MarcZenRentals";
             this.Load += new System.EventHandler(this.Customers_Load);
             this.panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dataCustomersBindingSource)).EndInit();
             this.roundedPanel1.ResumeLayout(false);
             this.roundedPanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataCustomersBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -529,7 +542,6 @@ namespace MarcZen
         private RoundedButton btnInventory;
         private RoundedButton btnDashboard;
         private System.Windows.Forms.Panel panel2;
-        private DataGridViewTextBoxColumn iDDataGridViewTextBoxColumn;
         private DataGridView dgv;
         private BindingSource dataCustomersBindingSource;
         private DataGridViewTextBoxColumn customerIDDataGridViewTextBoxColumn;

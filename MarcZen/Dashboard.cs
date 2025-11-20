@@ -1,5 +1,10 @@
-﻿using System;
+﻿using LiveCharts;
+using LiveCharts.Wpf;
+using System;
+using System.Collections.Generic;
+using System.Data.SQLite;
 using System.Windows.Forms;
+using System.Data.SqlClient;
 
 namespace MarcZen
 {
@@ -93,6 +98,111 @@ namespace MarcZen
             form8.FormClosed += (s, args) => this.Close(); // close main when form2 closes
             this.Hide(); // keep application message loop running
             form8.Show();
+        }
+
+        private string connectionString =
+    "Server=localhost\\SQLEXPRESS;Database=finalDB;Trusted_Connection=True;";
+        private void Dashboard_Load(object sender, EventArgs e)
+        {
+            LoadStats();
+            LoadIncomeChart();
+            LoadActiveRentalsChart();
+        }
+        private void LoadStats()
+        {
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                con.Open();
+
+                // Total Vehicles
+                using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM Vehicles;", con))
+                    lblVehicles.Text = cmd.ExecuteScalar().ToString();
+
+                // Total Customers
+                using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM Customers;", con))
+                    lblCustomers.Text = cmd.ExecuteScalar().ToString();
+
+                // Total Revenue
+                using (SqlCommand cmd = new SqlCommand("SELECT SUM(TotalAmount) FROM Rentals;", con))
+                {
+                    object val = cmd.ExecuteScalar();
+                    lblRevenue.Text = val == DBNull.Value ? "0" : val.ToString();
+                }
+
+                // Maintenance
+                using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM Vehicles WHERE Status='Maintenance';", con))
+                    lblMaintenance.Text = cmd.ExecuteScalar().ToString();
+            }
+        }
+        private void LoadIncomeChart()
+        {
+            chart1.Series[0].Points.Clear();
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                con.Open();
+
+                string query = @"
+            SELECT FORMAT(StartDate, 'MM') AS Month, SUM(TotalAmount)
+            FROM Rentals
+            GROUP BY FORMAT(StartDate, 'MM')
+        ";
+
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        string month = dr["Month"].ToString();
+                        double amount = Convert.ToDouble(dr[1]);
+
+                        chart1.Series[0].Points.AddXY(month, amount);
+                    }
+                }
+            }
+        }
+        private void LoadActiveRentalsChart()
+        {
+            List<double> data = new List<double>();
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                con.Open();
+
+                string query = @"
+            SELECT FORMAT(StartDate, 'MM') AS Month, COUNT(*)
+            FROM Rentals
+            WHERE Status='Active'
+            GROUP BY FORMAT(StartDate, 'MM')
+        ";
+
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                        data.Add(Convert.ToDouble(dr[1]));
+                }
+            }
+
+            cartesianChart1.Series = new SeriesCollection
+    {
+        new LineSeries
+        {
+            Title = "Active Rentals",
+            Values = new ChartValues<double>(data)
+        }
+    };
+
+            cartesianChart1.AxisX.Clear();
+            cartesianChart1.AxisX.Add(new Axis { Title = "Month" });
+
+            cartesianChart1.AxisY.Clear();
+            cartesianChart1.AxisY.Add(new Axis { Title = "Active Rentals" });
+        }
+
+        private void dgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

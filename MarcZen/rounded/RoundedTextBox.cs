@@ -10,6 +10,10 @@ public class RoundedTextBoxContainer : Panel
     public int BorderRadius { get; set; } = 10;
     public Color BorderColor { get; set; } = Color.Black;
     public Color BackColorCustom { get; set; } = Color.White;
+
+    // Expose the inner TextBox
+    public TextBox InnerTextBox => textBox;
+
     public string TextValue
     {
         get => textBox.Text;
@@ -29,6 +33,12 @@ public class RoundedTextBoxContainer : Panel
         BackColor = Color.Transparent;
     }
 
+    public void Clear()
+    {
+        textBox.Clear();
+    }
+
+
     protected override void OnPaint(PaintEventArgs e)
     {
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
@@ -40,7 +50,7 @@ public class RoundedTextBoxContainer : Panel
         {
             e.Graphics.FillPath(brush, path);
             e.Graphics.DrawPath(pen, path);
-            Region = new Region(path); // makes the corners actually rounded
+            Region = new Region(path);
         }
 
         base.OnPaint(e);
@@ -58,4 +68,3 @@ public class RoundedTextBoxContainer : Panel
         return path;
     }
 }
-    

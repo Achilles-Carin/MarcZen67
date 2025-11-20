@@ -49,8 +49,9 @@
             this.timerDate = new System.Windows.Forms.Timer(this.components);
             this.roundedPanel8 = new RoundedPanel();
             this.label4 = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgv = new System.Windows.Forms.DataGridView();
             this.roundedPanel1 = new RoundedPanel();
+            this.cbFilter = new System.Windows.Forms.ComboBox();
             this.roundedPanel2 = new RoundedPanel();
             this.cartesianChart1 = new LiveCharts.WinForms.CartesianChart();
             this.label8 = new System.Windows.Forms.Label();
@@ -75,7 +76,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.roundedPanel8.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
             this.roundedPanel1.SuspendLayout();
             this.roundedPanel2.SuspendLayout();
             this.roundedPanel7.SuspendLayout();
@@ -312,7 +313,7 @@
             // 
             // btnDashboard
             // 
-            this.btnDashboard.BackColor = System.Drawing.Color.Gray;
+            this.btnDashboard.BackColor = System.Drawing.Color.Black;
             this.btnDashboard.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.btnDashboard.CornerRadius = 20;
             this.btnDashboard.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -340,11 +341,11 @@
             // 
             // roundedPanel8
             // 
-            this.roundedPanel8.BackColor = System.Drawing.Color.White;
+            this.roundedPanel8.BackColor = System.Drawing.Color.DarkGray;
             this.roundedPanel8.BorderColor = System.Drawing.Color.Black;
             this.roundedPanel8.BorderThickness = 1;
             this.roundedPanel8.Controls.Add(this.label4);
-            this.roundedPanel8.Controls.Add(this.dataGridView1);
+            this.roundedPanel8.Controls.Add(this.dgv);
             this.roundedPanel8.CornerRadius = 15;
             this.roundedPanel8.Location = new System.Drawing.Point(345, 760);
             this.roundedPanel8.Name = "roundedPanel8";
@@ -361,20 +362,22 @@
             this.label4.TabIndex = 9;
             this.label4.Text = "Income Trend";
             // 
-            // dataGridView1
+            // dgv
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(28, 61);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(1438, 202);
-            this.dataGridView1.TabIndex = 1;
+            this.dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgv.Location = new System.Drawing.Point(29, 61);
+            this.dgv.Name = "dgv";
+            this.dgv.Size = new System.Drawing.Size(1438, 202);
+            this.dgv.TabIndex = 1;
+            this.dgv.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellContentClick);
             // 
             // roundedPanel1
             // 
             this.roundedPanel1.AutoScroll = true;
-            this.roundedPanel1.BackColor = System.Drawing.Color.Gray;
+            this.roundedPanel1.BackColor = System.Drawing.Color.DarkGray;
             this.roundedPanel1.BorderColor = System.Drawing.Color.Black;
             this.roundedPanel1.BorderThickness = 1;
+            this.roundedPanel1.Controls.Add(this.cbFilter);
             this.roundedPanel1.Controls.Add(this.roundedPanel2);
             this.roundedPanel1.Controls.Add(this.roundedPanel7);
             this.roundedPanel1.Controls.Add(this.roundedPanel6);
@@ -386,6 +389,14 @@
             this.roundedPanel1.Name = "roundedPanel1";
             this.roundedPanel1.Size = new System.Drawing.Size(1498, 512);
             this.roundedPanel1.TabIndex = 11;
+            // 
+            // cbFilter
+            // 
+            this.cbFilter.FormattingEnabled = true;
+            this.cbFilter.Location = new System.Drawing.Point(1345, 25);
+            this.cbFilter.Name = "cbFilter";
+            this.cbFilter.Size = new System.Drawing.Size(121, 21);
+            this.cbFilter.TabIndex = 8;
             // 
             // roundedPanel2
             // 
@@ -404,7 +415,7 @@
             // 
             this.cartesianChart1.Location = new System.Drawing.Point(26, 49);
             this.cartesianChart1.Name = "cartesianChart1";
-            this.cartesianChart1.Size = new System.Drawing.Size(636, 231);
+            this.cartesianChart1.Size = new System.Drawing.Size(636, 222);
             this.cartesianChart1.TabIndex = 9;
             this.cartesianChart1.Text = "cartesianChart1";
             // 
@@ -466,9 +477,9 @@
             this.roundedPanel6.Controls.Add(this.roundedPictureBox4);
             this.roundedPanel6.Controls.Add(this.label6);
             this.roundedPanel6.CornerRadius = 15;
-            this.roundedPanel6.Location = new System.Drawing.Point(1153, 26);
+            this.roundedPanel6.Location = new System.Drawing.Point(1153, 66);
             this.roundedPanel6.Name = "roundedPanel6";
-            this.roundedPanel6.Size = new System.Drawing.Size(313, 140);
+            this.roundedPanel6.Size = new System.Drawing.Size(313, 118);
             this.roundedPanel6.TabIndex = 5;
             // 
             // lblMaintenance
@@ -500,7 +511,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(59, 106);
+            this.label6.Location = new System.Drawing.Point(59, 84);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(119, 24);
             this.label6.TabIndex = 9;
@@ -515,9 +526,9 @@
             this.roundedPanel5.Controls.Add(this.roundedPictureBox3);
             this.roundedPanel5.Controls.Add(this.label3);
             this.roundedPanel5.CornerRadius = 15;
-            this.roundedPanel5.Location = new System.Drawing.Point(778, 26);
+            this.roundedPanel5.Location = new System.Drawing.Point(778, 66);
             this.roundedPanel5.Name = "roundedPanel5";
-            this.roundedPanel5.Size = new System.Drawing.Size(313, 140);
+            this.roundedPanel5.Size = new System.Drawing.Size(313, 118);
             this.roundedPanel5.TabIndex = 4;
             // 
             // lblRevenue
@@ -549,7 +560,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(52, 106);
+            this.label3.Location = new System.Drawing.Point(52, 84);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(133, 24);
             this.label3.TabIndex = 8;
@@ -564,9 +575,9 @@
             this.roundedPanel4.Controls.Add(this.roundedPictureBox2);
             this.roundedPanel4.Controls.Add(this.label1);
             this.roundedPanel4.CornerRadius = 15;
-            this.roundedPanel4.Location = new System.Drawing.Point(403, 26);
+            this.roundedPanel4.Location = new System.Drawing.Point(403, 66);
             this.roundedPanel4.Name = "roundedPanel4";
-            this.roundedPanel4.Size = new System.Drawing.Size(313, 140);
+            this.roundedPanel4.Size = new System.Drawing.Size(313, 118);
             this.roundedPanel4.TabIndex = 3;
             // 
             // lblCustomers
@@ -597,7 +608,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(54, 106);
+            this.label1.Location = new System.Drawing.Point(54, 84);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(146, 24);
             this.label1.TabIndex = 7;
@@ -612,9 +623,9 @@
             this.roundedPanel3.Controls.Add(this.roundedPictureBox1);
             this.roundedPanel3.Controls.Add(this.label2);
             this.roundedPanel3.CornerRadius = 15;
-            this.roundedPanel3.Location = new System.Drawing.Point(28, 26);
+            this.roundedPanel3.Location = new System.Drawing.Point(28, 66);
             this.roundedPanel3.Name = "roundedPanel3";
-            this.roundedPanel3.Size = new System.Drawing.Size(313, 140);
+            this.roundedPanel3.Size = new System.Drawing.Size(313, 118);
             this.roundedPanel3.TabIndex = 2;
             // 
             // lblVehicles
@@ -645,7 +656,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(48, 106);
+            this.label2.Location = new System.Drawing.Point(48, 84);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(129, 24);
             this.label2.TabIndex = 6;
@@ -666,10 +677,11 @@
             this.Name = "Dashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MarcZenRentals";
+            this.Load += new System.EventHandler(this.Dashboard_Load);
             this.panel1.ResumeLayout(false);
             this.roundedPanel8.ResumeLayout(false);
             this.roundedPanel8.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
             this.roundedPanel1.ResumeLayout(false);
             this.roundedPanel2.ResumeLayout(false);
             this.roundedPanel2.PerformLayout();
@@ -695,7 +707,7 @@
 
         #endregion
         private System.Windows.Forms.Label lblDate;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgv;
         private System.Windows.Forms.Label lblNameAdmin;
         private RoundedPanel roundedPanel1;
         private System.Windows.Forms.Label label5;
@@ -734,5 +746,6 @@
         private System.Windows.Forms.Label lblMaintenance;
         private System.Windows.Forms.Label lblRevenue;
         private System.Windows.Forms.Label lblCustomers;
+        private System.Windows.Forms.ComboBox cbFilter;
     }
 }

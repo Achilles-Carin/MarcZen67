@@ -32,10 +32,10 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.roundedPanel1 = new RoundedPanel();
+            this.tbPassword = new RoundedTextBoxContainer();
+            this.tbUsername = new RoundedTextBoxContainer();
             this.btnLogin = new RoundedButton();
             this.cbRememberMe = new System.Windows.Forms.CheckBox();
-            this.roundedTextBoxContainer2 = new RoundedTextBoxContainer();
-            this.roundedTextBoxContainer1 = new RoundedTextBoxContainer();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -63,10 +63,10 @@
             this.roundedPanel1.BackColor = System.Drawing.Color.White;
             this.roundedPanel1.BorderColor = System.Drawing.Color.Black;
             this.roundedPanel1.BorderThickness = 1;
+            this.roundedPanel1.Controls.Add(this.tbPassword);
+            this.roundedPanel1.Controls.Add(this.tbUsername);
             this.roundedPanel1.Controls.Add(this.btnLogin);
             this.roundedPanel1.Controls.Add(this.cbRememberMe);
-            this.roundedPanel1.Controls.Add(this.roundedTextBoxContainer2);
-            this.roundedPanel1.Controls.Add(this.roundedTextBoxContainer1);
             this.roundedPanel1.Controls.Add(this.label3);
             this.roundedPanel1.Controls.Add(this.label2);
             this.roundedPanel1.Controls.Add(this.label1);
@@ -75,6 +75,32 @@
             this.roundedPanel1.Name = "roundedPanel1";
             this.roundedPanel1.Size = new System.Drawing.Size(635, 874);
             this.roundedPanel1.TabIndex = 2;
+            // 
+            // tbPassword
+            // 
+            this.tbPassword.BackColor = System.Drawing.Color.Transparent;
+            this.tbPassword.BackColorCustom = System.Drawing.Color.White;
+            this.tbPassword.BorderColor = System.Drawing.Color.Black;
+            this.tbPassword.BorderRadius = 10;
+            this.tbPassword.Location = new System.Drawing.Point(131, 454);
+            this.tbPassword.Name = "tbPassword";
+            this.tbPassword.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
+            this.tbPassword.Size = new System.Drawing.Size(437, 35);
+            this.tbPassword.TabIndex = 10;
+            this.tbPassword.TextValue = "";
+            // 
+            // tbUsername
+            // 
+            this.tbUsername.BackColor = System.Drawing.Color.Transparent;
+            this.tbUsername.BackColorCustom = System.Drawing.Color.White;
+            this.tbUsername.BorderColor = System.Drawing.Color.Black;
+            this.tbUsername.BorderRadius = 10;
+            this.tbUsername.Location = new System.Drawing.Point(131, 334);
+            this.tbUsername.Name = "tbUsername";
+            this.tbUsername.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
+            this.tbUsername.Size = new System.Drawing.Size(437, 35);
+            this.tbUsername.TabIndex = 9;
+            this.tbUsername.TextValue = "";
             // 
             // btnLogin
             // 
@@ -88,6 +114,7 @@
             this.btnLogin.Location = new System.Drawing.Point(72, 661);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(496, 66);
+            this.btnLogin.Style = RoundedButton.ButtonStyles.ButtonX;
             this.btnLogin.TabIndex = 7;
             this.btnLogin.Text = "Log In";
             this.btnLogin.UseVisualStyleBackColor = false;
@@ -104,32 +131,6 @@
             this.cbRememberMe.Text = "Remeber me";
             this.cbRememberMe.UseVisualStyleBackColor = true;
             // 
-            // roundedTextBoxContainer2
-            // 
-            this.roundedTextBoxContainer2.BackColor = System.Drawing.Color.Transparent;
-            this.roundedTextBoxContainer2.BackColorCustom = System.Drawing.Color.White;
-            this.roundedTextBoxContainer2.BorderColor = System.Drawing.Color.Black;
-            this.roundedTextBoxContainer2.BorderRadius = 10;
-            this.roundedTextBoxContainer2.Location = new System.Drawing.Point(131, 460);
-            this.roundedTextBoxContainer2.Name = "roundedTextBoxContainer2";
-            this.roundedTextBoxContainer2.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
-            this.roundedTextBoxContainer2.Size = new System.Drawing.Size(378, 35);
-            this.roundedTextBoxContainer2.TabIndex = 4;
-            this.roundedTextBoxContainer2.TextValue = "";
-            // 
-            // roundedTextBoxContainer1
-            // 
-            this.roundedTextBoxContainer1.BackColor = System.Drawing.Color.Transparent;
-            this.roundedTextBoxContainer1.BackColorCustom = System.Drawing.Color.White;
-            this.roundedTextBoxContainer1.BorderColor = System.Drawing.Color.Black;
-            this.roundedTextBoxContainer1.BorderRadius = 10;
-            this.roundedTextBoxContainer1.Location = new System.Drawing.Point(131, 328);
-            this.roundedTextBoxContainer1.Name = "roundedTextBoxContainer1";
-            this.roundedTextBoxContainer1.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
-            this.roundedTextBoxContainer1.Size = new System.Drawing.Size(378, 35);
-            this.roundedTextBoxContainer1.TabIndex = 3;
-            this.roundedTextBoxContainer1.TextValue = "";
-            // 
             // label3
             // 
             this.label3.AutoSize = true;
@@ -144,7 +145,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(126, 282);
+            this.label2.Location = new System.Drawing.Point(126, 301);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(109, 30);
             this.label2.TabIndex = 1;
@@ -187,7 +188,7 @@
         private System.Windows.Forms.Label label1;
         private RoundedButton btnLogin;
         private System.Windows.Forms.CheckBox cbRememberMe;
-        private RoundedTextBoxContainer roundedTextBoxContainer2;
-        private RoundedTextBoxContainer roundedTextBoxContainer1;
+        private RoundedTextBoxContainer tbPassword;
+        private RoundedTextBoxContainer tbUsername;
     }
 }
